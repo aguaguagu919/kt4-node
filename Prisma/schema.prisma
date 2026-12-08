@@ -13,6 +13,8 @@ model User {
   name      String
   role      String   @default("USER")
   createdAt DateTime @default(now())
+  passwordHash String?
+  sessions Session[]
   posts     Post[]
 }
 
@@ -31,4 +33,11 @@ model Tag {
   id    Int    @id @default(autoincrement())
   name  String @unique
   posts Post[]
+}
+
+model Session {
+  hash String @id
+  userId Int
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
 }

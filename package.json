@@ -1,26 +1,37 @@
 {
-  "name": "kt2",
+  "name": "kt4-node",
   "version": "1.0.0",
   "description": "",
-  "main": "src/index.js",
+  "main": "src/app.js",
   "scripts": {
-    "start": "node src/index.js"
+    "start": "node src/server.js",
+    "test": "jest --runInBand",
+    "db:setup": "prisma migrate deploy",
+    "postinstall": "prisma generate"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
     "@prisma/client": "^5.22.0",
-    "@prisma/orm-postgres": "^8.0.0-rc.25",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
     "joi": "^18.3.2",
+    "jsonwebtoken": "^9.0.3",
     "multer": "^2.5.0",
-    "pg": "^8.23.1",
     "swagger-jsdoc": "^6.3.0",
     "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
-    "prisma": "^5.22.0"
+    "jest": "^30.5.2",
+    "prisma": "^5.22.0",
+    "supertest": "^7.3.2"
+  },
+  "prisma": {
+    "schema": "Prisma/schema.prisma"
   }
 }
