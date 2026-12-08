@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node src/server.js",
     "test": "jest --runInBand",
-    "db:setup": "prisma migrate deploy",
+    "db:setup": "node scripts/init-db.js",
     "postinstall": "prisma generate"
   },
   "keywords": [],
